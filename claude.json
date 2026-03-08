@@ -1,0 +1,169 @@
+{
+  "name": "the-blogger",
+  "version": "1.0.0",
+  "description": "MCP Skill สำหรับจัดการบล็อก - ค้นหา, สร้าง, แก้ไขบทความ และสร้างรูปภาพด้วย AI",
+  "author": "Mr.Jane",
+  "license": "MIT",
+  "mcpServers": {
+    "the-blogger": {
+      "command": "node",
+      "args": [
+        "{workspace}/dist/index.js"
+      ],
+      "env": {
+        "BLOG_API_URL": "{env:BLOG_API_URL}",
+        "BLOG_API_KEY": "{env:BLOG_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_posts",
+      "description": "ค้นหาบทความในบล็อกด้วยคำค้น",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "คำค้นหาสำหรับหาบทความ"
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "list_posts",
+      "description": "แสดงรายการบทความทั้งหมด",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "จำนวนบทความที่ต้องการแสดง (default: 10)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "เริ่มต้นที่บทความลำดับที่เท่าไหร่ (default: 0)"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_post",
+      "description": "ดูรายละเอียดบทความตาม ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID ของบทความ"
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "create_post",
+      "description": "สร้างบทความใหม่",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "หัวข้อบทความ"
+          },
+          "content": {
+            "type": "string",
+            "description": "เนื้อหาบทความ"
+          },
+          "tags": {
+            "type": "array",
+            "description": "แท็กของบทความ",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["title", "content"]
+      }
+    },
+    {
+      "name": "update_post",
+      "description": "แก้ไขบทความที่มีอยู่",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID ของบทความที่ต้องการแก้ไข"
+          },
+          "title": {
+            "type": "string",
+            "description": "หัวข้อใหม่"
+          },
+          "content": {
+            "type": "string",
+            "description": "เนื้อหาใหม่"
+          },
+          "tags": {
+            "type": "array",
+            "description": "แท็กใหม่",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "delete_post",
+      "description": "ลบบทความ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID ของบทความที่ต้องการลบ"
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "list_tags",
+      "description": "แสดงรายการแท็กทั้งหมดในบล็อก",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_stats",
+      "description": "ดูสถิติของบล็อก",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "generate_image",
+      "description": "สร้างรูปภาพด้วย AI (Gemini) สำหรับใช้ในบทความ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "คำอธิบายรูปภาพที่ต้องการสร้าง"
+          },
+          "size": {
+            "type": "string",
+            "description": "ขนาดรูปภาพ",
+            "enum": ["256x256", "512x512", "1024x1024"]
+          }
+        },
+        "required": ["prompt"]
+      }
+    }
+  ]
+}
